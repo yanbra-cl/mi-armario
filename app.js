@@ -221,6 +221,7 @@ clearHighlightBtn.addEventListener('click', clearHighlight);
 
 render();
 
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('service-worker.js');
-}
+// Desactivado temporalmente para pruebas
+// if ('serviceWorker' in navigator) {
+//   navigator.serviceWorker.register('service-worker.js');
+// }
