@@ -10,7 +10,10 @@
 </head>
 <body>
   <header>
-    <h1>Mi Armario</h1>
+    <div class="header-row">
+      <h1>Mi Armario</h1>
+      <button id="api-key-btn" class="icon-btn" title="Configurar API Key">⚙️</button>
+    </div>
   </header>
 
   <main>
@@ -19,12 +22,34 @@
       <input type="file" id="file-input" accept="image/png" multiple hidden>
     </section>
 
+    <!-- Panel de recomendación -->
+    <section id="recommend-section">
+      <div class="rec-controls">
+        <label>
+          Clima
+          <select id="clima">
+            <option value="frio">Frío</option>
+            <option value="templado" selected>Templado</option>
+            <option value="calor">Calor</option>
+          </select>
+        </label>
+        <label>
+          Ocasión
+          <input type="text" id="ocasion" placeholder="ej. cena, playa, trabajo">
+        </label>
+        <button id="recommend-btn" class="btn">Recomendar outfit</button>
+      </div>
+      <div id="recommend-result" class="hidden">
+        <p id="recommend-text"></p>
+        <button id="clear-highlight-btn" class="btn-secondary">Quitar resaltado</button>
+      </div>
+    </section>
+
     <!-- Modal de detalles al subir -->
     <div id="modal" class="modal hidden">
       <div class="modal-content">
         <h3>Detalles de la prenda</h3>
         <img id="preview-img" alt="Vista previa">
-        
         <label>Categoría
           <select id="categoria">
             <option value="camiseta">Camiseta / Polera</option>
@@ -36,7 +61,6 @@
             <option value="accesorio">Accesorio</option>
           </select>
         </label>
-
         <label>Color
           <select id="color">
             <option value="negro">Negro</option>
@@ -50,7 +74,6 @@
             <option value="otro">Otro</option>
           </select>
         </label>
-
         <label>Temporada
           <select id="temporada">
             <option value="todo">Todo el año</option>
@@ -59,10 +82,22 @@
             <option value="entretiempo">Entretiempo</option>
           </select>
         </label>
-
         <div class="modal-buttons">
           <button id="cancel-btn" class="btn-secondary">Cancelar</button>
           <button id="save-btn" class="btn">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal API Key -->
+    <div id="api-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Configurar API Key</h3>
+        <p class="small-text">Pega tu clave de Google AI Studio. Se guardará solo en este dispositivo.</p>
+        <input type="password" id="api-key-input" placeholder="AIza...">
+        <div class="modal-buttons">
+          <button id="api-cancel-btn" class="btn-secondary">Cancelar</button>
+          <button id="api-save-btn" class="btn">Guardar</button>
         </div>
       </div>
     </div>
