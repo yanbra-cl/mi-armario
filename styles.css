@@ -1,99 +1,55 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: system-ui, sans-serif;
-  background: #f7f7f5;
-  color: #222;
-  padding: 16px;
-}
-
-header h1 { font-size: 1.6rem; margin-bottom: 16px; }
+body { font-family: system-ui, sans-serif; background: #f7f7f5; color: #222; padding: 16px; }
+.header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+header h1 { font-size: 1.6rem; }
+.icon-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; }
 #add-section { margin-bottom: 16px; }
-
 .btn, .btn-secondary {
-  display: inline-block;
-  padding: 10px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.95rem;
-  border: none;
+  display: inline-block; padding: 10px 18px; border-radius: 8px;
+  cursor: pointer; font-size: 0.95rem; border: none;
 }
 .btn { background: #222; color: #fff; }
 .btn-secondary { background: #ddd; color: #222; }
 
-#grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 12px;
-}
+#recommend-section { margin-bottom: 16px; background: #fff; padding: 12px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.rec-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.rec-controls label { display: flex; flex-direction: column; font-size: 0.8rem; gap: 4px; flex: 1; min-width: 100px; }
+.rec-controls select, .rec-controls input { padding: 8px; border-radius: 6px; border: 1px solid #ccc; }
+#recommend-btn { width: 100%; margin-top: 8px; }
+#recommend-result { margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee; }
+#recommend-text { font-size: 0.9rem; margin-bottom: 8px; white-space: pre-wrap; }
+.small-text { font-size: 0.8rem; color: #666; }
 
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
 .item {
-  position: relative;
-  background: #fff;
-  border-radius: 10px;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  aspect-ratio: 1 / 1;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-  overflow: hidden;
+  position: relative; background: #fff; border-radius: 10px; padding: 8px;
+  display: flex; flex-direction: column; align-items: center;
+  aspect-ratio: 1 / 1; box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow: hidden;
+  transition: opacity 0.2s, transform 0.2s;
 }
-
-.item img {
-  max-width: 100%;
-  max-height: 80%;
-  object-fit: contain;
-}
-
-.item-info {
-  font-size: 0.7rem;
-  color: #666;
-  margin-top: 4px;
-  text-align: center;
-}
-
+.item.highlighted { outline: 3px solid #222; transform: scale(1.03); }
+.item.dimmed { opacity: 0.25; }
+.item img { max-width: 100%; max-height: 80%; object-fit: contain; }
+.item-info { font-size: 0.7rem; color: #666; margin-top: 4px; text-align: center; }
 .delete-btn {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  background: rgba(0,0,0,0.6);
-  color: #fff;
-  border: none;
-  border-radius: 50%;
-  width: 22px;
-  height: 22px;
-  font-size: 14px;
-  line-height: 22px;
-  cursor: pointer;
+  position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.6);
+  color: #fff; border: none; border-radius: 50%; width: 22px; height: 22px;
+  font-size: 14px; line-height: 22px; cursor: pointer;
 }
 
-/* Modal */
 .hidden { display: none !important; }
 .modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 10;
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10;
 }
 .modal-content {
-  background: #fff;
-  padding: 16px;
-  border-radius: 12px;
-  width: 100%;
-  max-width: 320px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  background: #fff; padding: 16px; border-radius: 12px; width: 100%;
+  max-width: 340px; display: flex; flex-direction: column; gap: 10px;
 }
 .modal-content h3 { font-size: 1.1rem; text-align: center; }
+.modal-content input { padding: 8px; border-radius: 6px; border: 1px solid #ccc; }
 #preview-img { max-height: 140px; object-fit: contain; align-self: center; }
 .modal-content label { display: flex; flex-direction: column; font-size: 0.85rem; gap: 4px; }
 .modal-content select { padding: 8px; border-radius: 6px; border: 1px solid #ccc; }
 .modal-buttons { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
-
 #empty-msg { color: #888; font-size: 0.9rem; margin-top: 8px; }
