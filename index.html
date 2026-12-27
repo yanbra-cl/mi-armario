@@ -19,6 +19,54 @@
       <input type="file" id="file-input" accept="image/png" multiple hidden>
     </section>
 
+    <!-- Modal de detalles al subir -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Detalles de la prenda</h3>
+        <img id="preview-img" alt="Vista previa">
+        
+        <label>Categoría
+          <select id="categoria">
+            <option value="camiseta">Camiseta / Polera</option>
+            <option value="camisa">Camisa</option>
+            <option value="pantalon">Pantalón</option>
+            <option value="short">Short</option>
+            <option value="chaqueta">Chaqueta / Abrigo</option>
+            <option value="zapatos">Zapatos</option>
+            <option value="accesorio">Accesorio</option>
+          </select>
+        </label>
+
+        <label>Color
+          <select id="color">
+            <option value="negro">Negro</option>
+            <option value="blanco">Blanco</option>
+            <option value="gris">Gris</option>
+            <option value="azul">Azul</option>
+            <option value="beige">Beige</option>
+            <option value="marron">Marrón</option>
+            <option value="verde">Verde</option>
+            <option value="rojo">Rojo</option>
+            <option value="otro">Otro</option>
+          </select>
+        </label>
+
+        <label>Temporada
+          <select id="temporada">
+            <option value="todo">Todo el año</option>
+            <option value="verano">Verano</option>
+            <option value="invierno">Invierno</option>
+            <option value="entretiempo">Entretiempo</option>
+          </select>
+        </label>
+
+        <div class="modal-buttons">
+          <button id="cancel-btn" class="btn-secondary">Cancelar</button>
+          <button id="save-btn" class="btn">Guardar</button>
+        </div>
+      </div>
+    </div>
+
     <section id="wardrobe">
       <div id="grid"></div>
       <p id="empty-msg">Tu armario está vacío. Agrega tu primera prenda.</p>
