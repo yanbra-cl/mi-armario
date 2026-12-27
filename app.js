@@ -176,17 +176,15 @@ Responde SOLO con un JSON válido con esta estructura exacta:
   recommendResult.classList.remove('hidden');
 
   try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.7 }
-        })
-      }
-    );
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + apiKey;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.7 }
+      })
+    });
 
     if (!res.ok) {
       const err = await res.text();
@@ -195,7 +193,6 @@ Responde SOLO con un JSON válido con esta estructura exacta:
 
     const data = await res.json();
     let text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    // Limpiar posibles bloques markdown
     text = text.replace(/```json/g, '').replace(/```/g, '').trim();
 
     const parsed = JSON.parse(text);
