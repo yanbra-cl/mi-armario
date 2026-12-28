@@ -126,7 +126,7 @@ saveBtn.addEventListener('click', async () => {
   render();
 });
 
-// --- API Key ---
+// --- API Key (informativo, ya no es obligatoria) ---
 apiKeyBtn.addEventListener('click', () => {
   apiKeyInput.value = localStorage.getItem(API_KEY_STORAGE) || '';
   apiModal.classList.remove('hidden');
@@ -142,14 +142,8 @@ apiSaveBtn.addEventListener('click', () => {
   apiModal.classList.add('hidden');
 });
 
-// --- Recomendación con Gemini ---
+// --- Recomendación con Gemini (vía Cloudflare Worker) ---
 async function recomendarOutfit() {
-  const apiKey = localStorage.getItem(API_KEY_STORAGE);
-  if (!apiKey) {
-    alert('Primero configura tu API Key en el engranaje ⚙️');
-    return;
-  }
-
   const prendas = await getPrendas();
   if (prendas.length < 2) {
     alert('Agrega al menos 2 prendas para poder recomendar.');
@@ -176,7 +170,7 @@ Responde SOLO con un JSON válido con esta estructura exacta:
   recommendResult.classList.remove('hidden');
 
   try {
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + apiKey;
+    const url = "https://armarioproxy.yanbra-cl.workers.dev/?model=gemini-3.8-flash";
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
